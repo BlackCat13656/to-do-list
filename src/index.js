@@ -1,9 +1,6 @@
 import "./style.css";
-
-// makePage();
-// page layout with sidebar, header, foooter
-
-// sidebar characteristics
+import { newProject } from "./newProject.js";
+import { projects } from "./projects.js";
 
 // a List is a project that consists of one or many todo items.
 // a list can be created with a name and a short description.
@@ -18,3 +15,6 @@ import "./style.css";
 // delete a todo
 
 // save data in localStorage
+
+newProject();
+projects();

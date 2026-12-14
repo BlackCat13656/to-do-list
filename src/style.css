@@ -36,6 +36,19 @@ body {
 header {
   min-height: 6rem;
   background-color: var(--header-footer-color);
+  border-bottom: 2px solid var(--accent-color);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  justify-content: space-between;
+}
+
+h1 {
+  margin: 0 3rem;
+}
+
+time {
+  margin: 0 3rem;
 }
 
 main {
@@ -45,11 +58,12 @@ main {
   flex: 1;
 }
 
-/* .projects-area {
+.new-projects-area {
   width: 24rem;
-} */
+  background-color: var(--sidebar-color);
+}
 
-.projects-area.active {
+.landing-page.active {
   position: absolute;
   inset: 0;
   display: flex;
@@ -61,13 +75,20 @@ main {
   gap: 1.6rem;
 }
 
-.projects-area.active a {
+.landing-page.active a {
   text-decoration: none;
   color: var(--text-color);
   padding: 1.5rem 2rem;
   background-color: var(--background-color);
   border-radius: 0.8rem;
   width: 24rem;
+}
+
+.project-form {
+  display: flex;
+  flex-direction: column;
+  padding: 15px;
+  gap: 0.7rem;
 }
 
 aside {
@@ -78,4 +99,9 @@ aside {
 footer {
   min-height: 4rem;
   background-color: var(--header-footer-color);
+  border-top: 2px solid var(--accent-color);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-size: 1.4rem;
 }
