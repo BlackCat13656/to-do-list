@@ -2,11 +2,8 @@ import "./style.css";
 
 // makePage();
 // page layout with sidebar, header, foooter
-// When page load there should be a Default project to where all of the todos are put into
 
 // sidebar characteristics
-// side bar button to open and close
-// user name
 
 // a List is a project that consists of one or many todo items.
 // a list can be created with a name and a short description.

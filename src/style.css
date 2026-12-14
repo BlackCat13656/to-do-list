@@ -1,3 +1,81 @@
+:root {
+  --background-color: #f1f4f7;
+  --header-footer-color: #a9bcd0;
+  --sidebar-color: #c9d6e3;
+  --text-color: #2f3e4e;
+  --accent-color: #e0a86b;
+  --high-priority-color: #d98880;
+  --medium-priority-color: #e5c07b;
+  --low-priority-color: #8fbf9f;
+}
+
+*,
+*::before,
+*::after {
+  padding: 0;
+  margin: 0;
+  box-sizing: inherit;
+}
+
+html {
+  font-size: 62.5%;
+  box-sizing: border-box;
+}
+
 body {
-  background-color: lightgray;
+  margin: 0;
+  font-size: 1.6rem;
+}
+
+.container {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+
+header {
+  min-height: 6rem;
+  background-color: var(--header-footer-color);
+}
+
+main {
+  position: relative;
+  display: flex;
+  flex-direction: row;
+  flex: 1;
+}
+
+/* .projects-area {
+  width: 24rem;
+} */
+
+.projects-area.active {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  text-align: center;
+  align-items: center;
+  background-color: var(--sidebar-color);
+  gap: 1.6rem;
+}
+
+.projects-area.active a {
+  text-decoration: none;
+  color: var(--text-color);
+  padding: 1.5rem 2rem;
+  background-color: var(--background-color);
+  border-radius: 0.8rem;
+  width: 24rem;
+}
+
+aside {
+  flex: 1;
+  background-color: var(--background-color);
+}
+
+footer {
+  min-height: 4rem;
+  background-color: var(--header-footer-color);
 }
