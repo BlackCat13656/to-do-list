@@ -1,4 +1,4 @@
-export const newProject = function () {
+export const newProject = () => {
   const newProjectBtn = document.querySelector(".new-project-btn");
   const projectsArea = document.querySelector("main");
   const landingPage = document.querySelector(".landing-page");

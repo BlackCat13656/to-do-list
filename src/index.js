@@ -1,6 +1,7 @@
 import "./style.css";
 import { newProject } from "./newProject.js";
 import { projects } from "./projects.js";
+import { clock } from "./clock.js";
 
 // a List is a project that consists of one or many todo items.
 // a list can be created with a name and a short description.
@@ -16,5 +17,6 @@ import { projects } from "./projects.js";
 
 // save data in localStorage
 
+clock();
 newProject();
 projects();

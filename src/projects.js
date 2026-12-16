@@ -1,4 +1,4 @@
-export const projects = function () {
+export const projects = () => {
   const projectsBtn = document.querySelector(".projects-btn");
 
   projectsBtn.addEventListener("click", () => {
