@@ -1,20 +1,24 @@
-export const newProject = () => {
+import { createProject } from "./project.js";
+
+export const projectForm = () => {
   const newProjectBtn = document.querySelector(".new-project-btn");
   const projectsArea = document.querySelector("main");
   const landingPage = document.querySelector(".landing-page");
+  const aside = document.querySelector("aside");
 
   newProjectBtn.addEventListener("click", (event) => {
     event.preventDefault();
     landingPage.classList.remove("active");
     landingPage.classList.add("hidden");
 
+    // creates form dynamically
     const form = document.createElement("form");
     form.classList.add("project-form");
     form.innerHTML = `<label for="project">Name of Project</label>
     <input
       type="text"
       id="project"
-      name="project"
+      name="name"
       placeholder="Shopping List..."
     />
 
@@ -39,5 +43,24 @@ export const newProject = () => {
     <button type="submit">Submit</button>`;
 
     projectsArea.prepend(form);
+
+    // gets form data at submit
+    form.addEventListener("submit", (event) => {
+      event.preventDefault();
+
+      // gets form data
+      const formData = new FormData(event.target);
+
+      // converts data to an object
+      const data = Object.fromEntries(formData.entries());
+
+      // Project data with the number amouunt of todos
+      const projectData = createProject(data);
+
+      const div = document.createElement("div");
+      div.innerHTML = "";
+
+      event.target.reset();
+    });
   });
 };
