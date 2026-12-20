@@ -1,10 +1,10 @@
 import { createProject } from "./project.js";
+import { renderProject } from "./renderProject.js";
 
 export const projectForm = () => {
   const newProjectBtn = document.querySelector(".new-project-btn");
   const projectsArea = document.querySelector("main");
   const landingPage = document.querySelector(".landing-page");
-  const aside = document.querySelector("aside");
 
   newProjectBtn.addEventListener("click", (event) => {
     event.preventDefault();
@@ -56,6 +56,8 @@ export const projectForm = () => {
 
       // Project data with the number amouunt of todos
       const projectData = createProject(data);
+
+      renderProject(projectData);
 
       const div = document.createElement("div");
       div.innerHTML = "";

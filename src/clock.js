@@ -12,7 +12,6 @@ export const clock = () => {
     });
     const time = now.toLocaleTimeString();
 
-    // timeDisplay.textContent = `${dateText}  ${time}`;
     timeDisplay.textContent = time;
     dateDisplay.textContent = dateText;
   }
