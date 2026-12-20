@@ -8,6 +8,14 @@ export const renderProject = (data) => {
   const titleInput = document.createElement("input");
   const descriptionLabel = document.createElement("label");
   const descriptionInput = document.createElement("input");
+  const todosWrapper = document.createElement("div");
+
+  // const todosList = data.todos;
+  // todosList.forEach((item) => {
+  //   const todo = document.createElement("div");
+  //   todo.innerHTML =
+  //   for (const key in item) console.log(key);
+  // });
 
   // set attributes, text-contents, innerHTML's
   form.classList.add("todo-form");
@@ -24,6 +32,7 @@ export const renderProject = (data) => {
   aside.appendChild(form);
   form.appendChild(titleWrapper);
   form.appendChild(descriptionWrapper);
+  form.appendChild(todosWrapper);
   titleWrapper.appendChild(titleLabel);
   titleWrapper.appendChild(titleInput);
   descriptionWrapper.appendChild(descriptionLabel);
