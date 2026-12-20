@@ -10,12 +10,74 @@ export const renderProject = (data) => {
   const descriptionInput = document.createElement("input");
   const todosWrapper = document.createElement("div");
 
-  // const todosList = data.todos;
-  // todosList.forEach((item) => {
-  //   const todo = document.createElement("div");
-  //   todo.innerHTML =
-  //   for (const key in item) console.log(key);
-  // });
+  const todosList = data.todos;
+
+  //title, description, dueDate, priority
+  todosList.forEach((item, index) => {
+    const todoItem = document.createElement("div");
+    todoItem.setAttribute("id", `todo-${index}`);
+    todoItem.classList.add("todo-item");
+
+    //todo title element
+    const todoTitle = document.createElement("div");
+    const todoTitleLabel = document.createElement("label");
+    const todoTitleInput = document.createElement("input");
+    todoTitle.classList.add("todo-title");
+    todoTitleLabel.textContent = "title: ";
+    todoTitleInput.setAttribute("placeholder", "...");
+    todoTitleLabel.setAttribute("for", `todo-title-${index}`);
+    todoTitleInput.setAttribute("id", `todo-title-${index}`);
+    todoTitle.appendChild(todoTitleLabel);
+    todoTitle.appendChild(todoTitleInput);
+
+    // todo description element
+    const todoDescription = document.createElement("div");
+    const todoDescriptionLabel = document.createElement("label");
+    const todoDescriptionInput = document.createElement("input");
+    todoDescription.classList.add("todo-description");
+    todoDescriptionLabel.textContent = "description: ";
+    todoDescriptionInput.setAttribute("placeholder", "...");
+    todoDescriptionLabel.setAttribute("for", `todo-description-${index}`);
+    todoDescriptionInput.setAttribute("id", `todo-description-${index}`);
+    todoDescription.appendChild(todoDescriptionLabel);
+    todoDescription.appendChild(todoDescriptionInput);
+
+    // todo due date element
+    const todoDueDate = document.createElement("div");
+    const todoDueDateLabel = document.createElement("label");
+    const todoDueDateInput = document.createElement("input");
+    todoDueDate.classList.add("todo-due-date");
+    todoDueDateLabel.textContent = "due date: ";
+    todoDueDateInput.setAttribute("placeholder", "...");
+    todoDueDateLabel.setAttribute("for", `todo-due-date-${index}`);
+    todoDueDateInput.setAttribute("id", `todo-due-date-${index}`);
+    todoDueDate.appendChild(todoDueDateLabel);
+    todoDueDate.appendChild(todoDueDateInput);
+
+    // todo priority element
+    const todoPriority = document.createElement("div");
+    const todoPriorityLabel = document.createElement("label");
+    const todoPriorityInput = document.createElement("select");
+    todoPriority.classList.add("todo-priority");
+    todoPriorityLabel.textContent = "priority: ";
+    todoPriorityLabel.setAttribute("for", `todo-priority-${index}`);
+    todoPriorityInput.setAttribute("id", `todo-priority-${index}`);
+    ["low", "medium", "high"].forEach((level) => {
+      const option = document.createElement("option");
+      option.value = level;
+      option.textContent = level;
+      todoPriorityInput.appendChild(option);
+    });
+    todoPriority.appendChild(todoPriorityLabel);
+    todoPriority.appendChild(todoPriorityInput);
+
+    // append todo elements to todoItem div
+    todoItem.appendChild(todoTitle);
+    todoItem.appendChild(todoDescription);
+    todoItem.appendChild(todoDueDate);
+    todoItem.appendChild(todoPriority);
+    todosWrapper.appendChild(todoItem);
+  });
 
   // set attributes, text-contents, innerHTML's
   form.classList.add("todo-form");
@@ -28,7 +90,7 @@ export const renderProject = (data) => {
   descriptionLabel.textContent = "Description:";
   descriptionInput.value = data.description;
 
-  // append of nodes
+  // append the form elements
   aside.appendChild(form);
   form.appendChild(titleWrapper);
   form.appendChild(descriptionWrapper);
