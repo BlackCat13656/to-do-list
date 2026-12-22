@@ -9,7 +9,6 @@ export const renderProject = (data) => {
   const descriptionLabel = document.createElement("label");
   const descriptionInput = document.createElement("input");
   const todosWrapper = document.createElement("div");
-
   const todosList = data.todos;
 
   //title, description, dueDate, priority

@@ -176,3 +176,16 @@ footer {
   align-items: center;
   font-size: 1.4rem;
 }
+
+/*
+aside = .todos-area
+form = todo-form
+todo item = .todo-item
+
+.title-name
+.todo-title
+.description-label
+todo-description
+.todo-priority
+.todo-due-date
+*/
