@@ -1,5 +1,6 @@
 import { createProject } from "./project.js";
 import { renderProject } from "./renderProject.js";
+import { hamburgerMenuBtn } from "./hamburgerMenuBtn.js";
 
 export const projectForm = () => {
   const newProjectBtn = document.querySelector(".new-project-btn");
@@ -58,6 +59,7 @@ export const projectForm = () => {
       const projectData = createProject(data);
 
       renderProject(projectData);
+      hamburgerMenuBtn();
 
       const div = document.createElement("div");
       div.innerHTML = "";

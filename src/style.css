@@ -81,7 +81,7 @@ main {
 }
 
 .hidden {
-  display: none;
+  display: none !important;
 }
 
 .landing-page.active {
@@ -139,7 +139,7 @@ main {
   border-color: var(--text-color);
 }
 
-button {
+button[type="submit"] {
   padding: 1rem 1.5rem;
   font-size: 1.7rem;
   border-radius: 0.3rem;
@@ -177,20 +177,6 @@ footer {
   font-size: 1.4rem;
 }
 
-/*
-aside = .todos-area
-form = todo-form
-todo item = .todo-item
-#title-wrapper
-#description-wrapper
-.title-name
-.todo-title
-.description-label
-todo-description
-.todo-priority
-.todo-due-date
-*/
-
 .todo-form {
   padding: 1rem;
   background-color: var(--sidebar-color);
@@ -213,7 +199,7 @@ todo-description
 #title-wrapper,
 #description-wrapper {
   display: grid;
-  grid-template-columns: 12rem 1fr;
+  grid-template-columns: 12rem 1fr auto;
   align-items: center;
   gap: 1rem;
   margin: 0.5rem 1rem;
@@ -221,6 +207,28 @@ todo-description
 
 #title-wrapper {
   font-size: 1.8rem;
+}
+
+.menu-btn {
+  padding: 0.1rem;
+  margin: 0.4rem 0.2rem;
+  font-size: 1.7rem;
+  border-radius: 0.3rem;
+  border: 2px solid var(--accent-color);
+  box-shadow: 1px 1px 5px rgba(0, 0, 0, 0.5);
+  cursor: pointer;
+  transition: all 0.1s ease;
+  background-color: var(--accent-color);
+  color: var(--text-color);
+}
+
+.menu-btn:hover {
+  filter: brightness(1.1);
+}
+
+.menu-btn:active {
+  transform: translate(2px, 2px);
+  box-shadow: 0 0 2px rgba(0, 0, 0, 0.5);
 }
 
 #description-wrapper {
@@ -276,3 +284,17 @@ todo-description
   background-color: var(--background-color);
   color: var(--text-color);
 }
+
+/*
+aside = .todos-area
+form = todo-form
+todo item = .todo-item
+#title-wrapper
+#description-wrapper
+.title-name
+.todo-title
+.description-label
+todo-description
+.todo-priority
+.todo-due-date
+*/

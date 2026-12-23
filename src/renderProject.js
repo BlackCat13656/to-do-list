@@ -6,6 +6,7 @@ export const renderProject = (data) => {
   const descriptionWrapper = document.createElement("div");
   const titleLabel = document.createElement("label");
   const titleInput = document.createElement("input");
+  const hamburgerBtn = document.createElement("button");
   const descriptionLabel = document.createElement("label");
   const descriptionInput = document.createElement("input");
   const todosWrapper = document.createElement("div");
@@ -81,6 +82,9 @@ export const renderProject = (data) => {
   // set attributes, text-contents, innerHTML's
   form.classList.add("todo-form");
   titleWrapper.setAttribute("id", "title-wrapper");
+  hamburgerBtn.innerHTML = `<i class="fa-solid fa-bars"></i>`;
+  hamburgerBtn.classList.add("menu-btn");
+  hamburgerBtn.setAttribute("type", "button");
   descriptionWrapper.setAttribute("id", "description-wrapper");
   titleLabel.setAttribute("for", "title-name");
   titleInput.setAttribute("id", "title-name");
@@ -90,6 +94,7 @@ export const renderProject = (data) => {
   titleInput.value = data.name;
   descriptionLabel.textContent = "Description";
   descriptionInput.value = data.description;
+  todosWrapper.setAttribute("id", "todos-wrapper");
 
   // append the form elements
   aside.appendChild(form);
@@ -98,6 +103,7 @@ export const renderProject = (data) => {
   form.appendChild(todosWrapper);
   titleWrapper.appendChild(titleLabel);
   titleWrapper.appendChild(titleInput);
+  titleWrapper.appendChild(hamburgerBtn);
   descriptionWrapper.appendChild(descriptionLabel);
   descriptionWrapper.appendChild(descriptionInput);
 };
