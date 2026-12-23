@@ -61,10 +61,9 @@ export const projectForm = () => {
       renderProject(projectData);
       hamburgerMenuBtn();
 
-      const div = document.createElement("div");
-      div.innerHTML = "";
+      // event.target.reset();
 
-      event.target.reset();
+      form.innerHTML = `<button type="button" class="projects-btn">Projects</button>`;
     });
   });
 };

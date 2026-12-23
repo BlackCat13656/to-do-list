@@ -9,6 +9,7 @@
   --low-priority-color: #8fbf9f;
   --body-font: "Lato", sans-serif;
   --heading-font: "Raleway", sans-serif;
+  --todo-item-color: #dfe5ea;
 }
 
 *,
@@ -41,7 +42,6 @@ header {
   background-color: var(--header-footer-color);
   border-bottom: 2px solid var(--accent-color);
   display: flex;
-  justify-content: center;
   align-items: center;
   justify-content: space-between;
 }
@@ -73,11 +73,6 @@ main {
   display: flex;
   flex-direction: row;
   flex: 1;
-}
-
-.new-projects-area {
-  width: 24rem;
-  background-color: var(--sidebar-color);
 }
 
 .hidden {
@@ -114,22 +109,12 @@ main {
   font-size: 1.7rem;
 }
 
-#project {
-  margin-bottom: 1.2rem;
-  border-radius: 0.3rem;
-  border: 2px solid var(--accent-color);
-}
-
-#todos {
-  margin-bottom: 1.2rem;
-  border-radius: 0.3rem;
-  border: 2px solid var(--accent-color);
-}
-
+#project,
+#todos,
 #description {
+  margin-bottom: 1.2rem;
   border-radius: 0.3rem;
   border: 2px solid var(--accent-color);
-  margin-bottom: 1.8rem;
 }
 
 #project:focus,
@@ -139,7 +124,9 @@ main {
   border-color: var(--text-color);
 }
 
-button[type="submit"] {
+button[type="submit"],
+button.projects-btn,
+.menu-btn {
   padding: 1rem 1.5rem;
   font-size: 1.7rem;
   border-radius: 0.3rem;
@@ -149,6 +136,12 @@ button[type="submit"] {
   transition: all 0.1s ease;
   background-color: var(--accent-color);
   color: var(--text-color);
+}
+
+.menu-btn {
+  padding: 0.1rem;
+  margin: 0.4rem 0.2rem;
+  font-size: 1.7rem;
 }
 
 button:hover {
@@ -209,28 +202,6 @@ footer {
   font-size: 1.8rem;
 }
 
-.menu-btn {
-  padding: 0.1rem;
-  margin: 0.4rem 0.2rem;
-  font-size: 1.7rem;
-  border-radius: 0.3rem;
-  border: 2px solid var(--accent-color);
-  box-shadow: 1px 1px 5px rgba(0, 0, 0, 0.5);
-  cursor: pointer;
-  transition: all 0.1s ease;
-  background-color: var(--accent-color);
-  color: var(--text-color);
-}
-
-.menu-btn:hover {
-  filter: brightness(1.1);
-}
-
-.menu-btn:active {
-  transform: translate(2px, 2px);
-  box-shadow: 0 0 2px rgba(0, 0, 0, 0.5);
-}
-
 #description-wrapper {
   font-size: 1.6rem;
 }
@@ -255,9 +226,9 @@ footer {
   display: flex;
   flex-direction: column;
   gap: 0.4rem;
-  background-color: var(--accent-color);
+  background-color: var(--todo-item-color);
   margin: 1rem 1rem;
-  padding: 0.6rem 1rem;
+  padding: 1rem 1rem;
   border-radius: 0.3rem;
 }
 

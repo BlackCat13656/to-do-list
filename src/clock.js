@@ -1,5 +1,4 @@
 export const clock = () => {
-  // const timeDisplay = document.querySelector(".date-and-time");
   const timeDisplay = document.querySelector(".time");
   const dateDisplay = document.querySelector(".date");
 

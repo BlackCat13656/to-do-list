@@ -27,6 +27,7 @@ export const renderProject = (data) => {
     todoTitleInput.setAttribute("placeholder", "...");
     todoTitleLabel.setAttribute("for", `todo-title-${index}`);
     todoTitleInput.setAttribute("id", `todo-title-${index}`);
+    todoTitleInput.setAttribute("name", "title");
     todoTitle.appendChild(todoTitleLabel);
     todoTitle.appendChild(todoTitleInput);
 
@@ -39,6 +40,7 @@ export const renderProject = (data) => {
     todoDescriptionInput.setAttribute("placeholder", "...");
     todoDescriptionLabel.setAttribute("for", `todo-description-${index}`);
     todoDescriptionInput.setAttribute("id", `todo-description-${index}`);
+    todoDescriptionInput.setAttribute("name", "description");
     todoDescription.appendChild(todoDescriptionLabel);
     todoDescription.appendChild(todoDescriptionInput);
 
@@ -48,9 +50,10 @@ export const renderProject = (data) => {
     const todoDueDateInput = document.createElement("input");
     todoDueDate.classList.add("todo-due-date");
     todoDueDateLabel.textContent = "due date";
-    todoDueDateInput.setAttribute("placeholder", "...");
     todoDueDateLabel.setAttribute("for", `todo-due-date-${index}`);
     todoDueDateInput.setAttribute("id", `todo-due-date-${index}`);
+    todoDueDateInput.setAttribute("name", "dueDate");
+    todoDueDateInput.setAttribute("type", "date");
     todoDueDate.appendChild(todoDueDateLabel);
     todoDueDate.appendChild(todoDueDateInput);
 
@@ -62,6 +65,7 @@ export const renderProject = (data) => {
     todoPriorityLabel.textContent = "priority";
     todoPriorityLabel.setAttribute("for", `todo-priority-${index}`);
     todoPriorityInput.setAttribute("id", `todo-priority-${index}`);
+    todoPriorityInput.setAttribute("name", "priority");
     ["low", "medium", "high"].forEach((level) => {
       const option = document.createElement("option");
       option.value = level;
