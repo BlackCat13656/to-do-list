@@ -4,11 +4,13 @@ export const clock = () => {
 
   function updateTime() {
     const now = new Date();
+
     const dateText = now.toLocaleDateString("en-US", {
       weekday: "short",
       month: "short",
       day: "numeric",
     });
+
     const time = now.toLocaleTimeString();
 
     timeDisplay.textContent = time;
@@ -16,5 +18,6 @@ export const clock = () => {
   }
 
   updateTime();
+
   setInterval(updateTime, 1000);
 };

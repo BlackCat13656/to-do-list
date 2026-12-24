@@ -4,11 +4,14 @@
   --sidebar-color: #c9d6e3;
   --text-color: #2f3e4e;
   --accent-color: #e0a86b;
+
   --high-priority-color: #d98880;
   --medium-priority-color: #e5c07b;
   --low-priority-color: #8fbf9f;
+
   --body-font: "Lato", sans-serif;
   --heading-font: "Raleway", sans-serif;
+
   --todo-item-color: #dfe5ea;
 }
 
@@ -29,6 +32,8 @@ body {
   margin: 0;
   font-size: 1.6rem;
   font-family: var(--body-font);
+  color: var(--text-color);
+  background-color: var(--background-color);
 }
 
 .container {
@@ -37,10 +42,13 @@ body {
   min-height: 100vh;
 }
 
+/* HEADER */
+
 header {
   min-height: 6rem;
   background-color: var(--header-footer-color);
   border-bottom: 2px solid var(--accent-color);
+
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -55,6 +63,7 @@ h1 {
 time {
   margin: 0 3rem;
   font-size: 1.4rem;
+
   display: flex;
   flex-direction: column;
 }
@@ -68,8 +77,11 @@ time {
   letter-spacing: 0.4rem;
 }
 
+/* MAIN */
+
 main {
   position: relative;
+
   display: flex;
   flex-direction: row;
   flex: 1;
@@ -79,42 +91,63 @@ main {
   display: none !important;
 }
 
+/* LANDING PAGE */
+
 .landing-page.active {
   position: absolute;
   inset: 0;
+
   display: flex;
   flex-direction: column;
   justify-content: center;
-  text-align: center;
   align-items: center;
+
+  text-align: center;
   background-color: var(--sidebar-color);
   gap: 1.6rem;
+
+  z-index: 2;
 }
 
 .landing-page.active a {
   text-decoration: none;
-  color: var(--text-color);
-  padding: 1.5rem 2rem;
-  background-color: var(--background-color);
   border-radius: 0.8rem;
   width: 24rem;
+  height: 4.5rem;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
 }
+
+/* PROJECT FORM */
 
 .project-form {
   display: flex;
   flex-direction: column;
+
   padding: 2rem;
-  gap: 0.4rem;
+  gap: 0.8rem;
+
   background-color: var(--sidebar-color);
   font-size: 1.7rem;
+
+  max-width: 45rem;
+  width: 100%;
+
+  border-radius: 0.5rem;
 }
 
 #project,
 #todos,
 #description {
   margin-bottom: 1.2rem;
+
   border-radius: 0.3rem;
   border: 2px solid var(--accent-color);
+
+  padding: 0.8rem;
+  font-family: var(--body-font);
 }
 
 #project:focus,
@@ -124,34 +157,56 @@ main {
   border-color: var(--text-color);
 }
 
+/* BUTTONS */
+
 button[type="submit"],
-button.projects-btn,
-.menu-btn {
+.menu-btn,
+.new-project-btn,
+.projects-btn,
+.cancel-btn,
+.home-btn,
+.open-project-btn,
+.delete-project-btn,
+.delete-todo-btn,
+#add-todo-btn {
   padding: 1rem 1.5rem;
-  font-size: 1.7rem;
+  font-size: 1.5rem;
+
   border-radius: 0.3rem;
   border: 2px solid var(--accent-color);
-  box-shadow: 1px 1px 5px rgba(0, 0, 0, 0.5);
+
+  box-shadow: 1px 1px 5px rgba(0, 0, 0, 0.2);
+
   cursor: pointer;
   transition: all 0.1s ease;
+
   background-color: var(--accent-color);
   color: var(--text-color);
 }
 
-.menu-btn {
-  padding: 0.1rem;
-  margin: 0.4rem 0.2rem;
-  font-size: 1.7rem;
+.cancel-btn,
+.home-btn {
+  background-color: var(--sidebar-color);
 }
 
-button:hover {
+.delete-project-btn,
+.delete-todo-btn {
+  background-color: var(--high-priority-color);
+  border-color: var(--high-priority-color);
+}
+
+button:hover,
+.landing-page a:hover {
   filter: brightness(1.1);
 }
 
-button:active {
+button:active,
+.landing-page a:active {
   transform: translate(2px, 2px);
   box-shadow: 0 0 2px rgba(0, 0, 0, 0.5);
 }
+
+/* ASIDE */
 
 aside {
   flex: 1;
@@ -160,15 +215,22 @@ aside {
   font-size: 1.4rem;
 }
 
+/* FOOTER */
+
 footer {
   min-height: 4rem;
+
   background-color: var(--header-footer-color);
   border-top: 2px solid var(--accent-color);
+
   display: flex;
   justify-content: center;
   align-items: center;
+
   font-size: 1.4rem;
 }
+
+/* TODO FORM */
 
 .todo-form {
   padding: 1rem;
@@ -177,17 +239,22 @@ footer {
 }
 
 .todo-form input,
-.todo-form select {
+.todo-form select,
+.todo-form textarea {
   border: none;
   background-color: var(--background-color);
   color: var(--text-color);
+  font-family: var(--body-font);
 }
 
 .todo-form input:focus,
-.todo-form select:focus {
+.todo-form select:focus,
+.todo-form textarea:focus {
   outline: none;
   box-shadow: 0 0 0 2px var(--text-color);
 }
+
+/* PROJECT TITLE AND DESCRIPTION */
 
 #title-wrapper,
 #description-wrapper {
@@ -213,23 +280,44 @@ footer {
 }
 
 #title-wrapper input,
-#description-wrapper input {
+#description-wrapper textarea {
   width: 100%;
   margin: 0;
-  padding: 0.4rem 0.8rem;
+  padding: 0.8rem;
+
   border-radius: 0.3rem;
+
   background-color: var(--background-color);
   color: var(--text-color);
+}
+
+/* TODOS */
+
+.todos-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+
+  margin: 1rem;
+}
+
+.todos-heading h2 {
+  font-family: var(--heading-font);
+  font-size: 2rem;
 }
 
 .todo-item {
   display: flex;
   flex-direction: column;
-  gap: 0.4rem;
+  gap: 0.8rem;
+
   background-color: var(--todo-item-color);
-  margin: 1rem 1rem;
-  padding: 1rem 1rem;
+
+  margin: 1rem;
+  padding: 1.5rem;
+
   border-radius: 0.3rem;
+  border-left: 5px solid var(--low-priority-color);
 }
 
 .todo-title,
@@ -248,24 +336,147 @@ footer {
 }
 
 .todo-item input,
-.todo-item select {
+.todo-item select,
+.todo-item textarea {
   width: 100%;
-  padding: 0.3rem 0.8rem;
+  min-width: 0;
+
+  padding: 0.6rem 0.8rem;
+
   border-radius: 0.3rem;
+
   background-color: var(--background-color);
   color: var(--text-color);
+
+  border: 1px solid transparent;
 }
 
-/*
-aside = .todos-area
-form = todo-form
-todo item = .todo-item
-#title-wrapper
-#description-wrapper
-.title-name
-.todo-title
-.description-label
-todo-description
-.todo-priority
-.todo-due-date
-*/
+.todo-item input:focus,
+.todo-item select:focus,
+.todo-item textarea:focus {
+  outline: none;
+  border-color: var(--text-color);
+}
+
+.todo-item textarea {
+  resize: vertical;
+}
+
+/* PRIORITY COLORS */
+
+.priority-low {
+  border-left-color: var(--low-priority-color);
+}
+
+.priority-medium {
+  border-left-color: var(--medium-priority-color);
+}
+
+.priority-high {
+  border-left-color: var(--high-priority-color);
+}
+
+/* COMPLETED TODOS */
+
+.todo-completed label {
+  display: flex;
+  align-items: center;
+  gap: 0.8rem;
+}
+
+.todo-completed input {
+  width: auto;
+}
+
+.todo-item.completed {
+  opacity: 0.65;
+}
+
+.todo-item.completed .todo-title input {
+  text-decoration: line-through;
+}
+
+/* PROJECT LIBRARY */
+
+.library-wrapper {
+  max-width: 100rem;
+  margin: 0 auto;
+}
+
+.library-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 2rem;
+}
+
+.library-header h2 {
+  font-family: var(--heading-font);
+  font-size: 2.6rem;
+}
+
+.project-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(22rem, 1fr));
+  gap: 1.5rem;
+  margin-bottom: 2rem;
+}
+
+.project-card {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+
+  padding: 2rem;
+
+  background-color: var(--sidebar-color);
+  border-radius: 0.5rem;
+
+  overflow-wrap: anywhere;
+}
+
+.project-card h3 {
+  font-family: var(--heading-font);
+  font-size: 2rem;
+}
+
+.project-card button {
+  width: 100%;
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 600px) {
+  header {
+    padding: 1rem;
+  }
+
+  h1 {
+    margin: 0 1rem;
+    font-size: 2.5rem;
+  }
+
+  time {
+    margin: 0 1rem;
+  }
+
+  aside {
+    padding: 1rem;
+  }
+
+  #title-wrapper,
+  #description-wrapper {
+    grid-template-columns: 1fr;
+  }
+
+  .todo-title,
+  .todo-description,
+  .todo-due-date,
+  .todo-priority {
+    grid-template-columns: 1fr;
+  }
+
+  .library-header {
+    gap: 1rem;
+  }
+}
