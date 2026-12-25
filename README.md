@@ -2,6 +2,10 @@
 
 A todo list application built with JavaScript and webpack. This project is part of [The Odin Project](https://www.theodinproject.com/lessons/node-path-javascript-todo-list) JavaScript course.
 
+## Live Demo
+
+[View the live site](https://blackcat13656.github.io/to-do-list/)
+
 ## Features
 
 - [x] Create todos with a title, description, due date, and priority
